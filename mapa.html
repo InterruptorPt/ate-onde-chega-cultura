@@ -12,6 +12,110 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet-search@3.0.9/dist/leaflet-search.min.css" />
     <script src="https://unpkg.com/leaflet-search@3.0.9/dist/leaflet-search.min.js"></script>
 
+    <style>
+      :root {
+        --ink: #2b2a28;
+        --paper: #faf7f2;
+        --accent: #b45309;
+        --radio: #2563eb;
+        --transmitter: #b91c1c;
+        --muted: #6b6560;
+      }
+      html, body { margin: 0; height: 100%; }
+      body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); }
+      #mapid { height: 100vh; background: var(--paper); }
+
+      /* soft card look for Leaflet controls */
+      .leaflet-control-zoom a,
+      .leaflet-control-layers-toggle,
+      .leaflet-control-search .search-button {
+        background: var(--paper) !important;
+        color: var(--ink) !important;
+        border: 1px solid #e5ded4 !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,.08) !important;
+      }
+      .leaflet-control-zoom a:hover { background: #f1ebe2 !important; }
+      .leaflet-control-attribution {
+        background: rgba(250,247,242,.85) !important;
+        color: var(--muted) !important;
+        font-family: system-ui, sans-serif;
+        font-size: 11px;
+      }
+
+      /* legend card */
+      .legend {
+        position: absolute; bottom: 20px; left: 20px; z-index: 1000;
+        background: var(--paper); padding: 12px 16px; border-radius: 10px;
+        border: 1px solid #e5ded4;
+        box-shadow: 0 2px 10px rgba(0,0,0,.12);
+        font-family: system-ui, sans-serif; font-size: 13px;
+        color: var(--ink);
+      }
+      .legend .title {
+        font-weight: 600; margin-bottom: 8px; letter-spacing: .02em;
+        font-family: Georgia, serif;
+      }
+      .legend .row { display: flex; align-items: center; margin: 4px 0; }
+      .legend .dot {
+        display: inline-block; width: 10px; height: 10px;
+        border-radius: 50%; margin-right: 8px;
+        box-shadow: 0 0 0 2px #fff, 0 1px 2px rgba(0,0,0,.2);
+      }
+
+      /* pill popups */
+      .leaflet-popup-content-wrapper {
+        background: var(--paper);
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.18);
+        border: 1px solid #e5ded4;
+      }
+      .leaflet-popup-content {
+        margin: 12px 16px;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+      .leaflet-popup-content strong { font-family: Georgia, serif; font-size: 15px; }
+      .leaflet-popup-content a { color: var(--accent); }
+      .leaflet-popup-tip { background: var(--paper); }
+
+      /* search box */
+      .leaflet-control-search .search-input {
+        background: var(--paper);
+        border: 1px solid #e5ded4;
+        border-radius: 8px;
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+        height: 30px;
+      }
+
+      /* cluster bubbles — muted, matching palette */
+      .marker-cluster-small,
+      .marker-cluster-medium,
+      .marker-cluster-large {
+        background: rgba(180,83,9,.15);
+      }
+      .marker-cluster-small div,
+      .marker-cluster-medium div,
+      .marker-cluster-large div {
+        background: var(--paper);
+        color: var(--accent);
+        font-family: Georgia, serif;
+        font-weight: 600;
+        box-shadow: 0 1px 4px rgba(0,0,0,.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mapid"></div>
+
+    <div class="legend">
+      <div class="title">Rádios em Portugal</div>
+      <div class="row"><span class="dot" style="background:#2563eb"></span>Rádios</div>
+      <div class="row"><span class="dot" style="background:#b91c1c"></span>Transmissores</div>
+    </div>
+
     <script>
       function getQueryVariable(variable) {
           var query = window.location.search.substring(1);
@@ -23,48 +127,24 @@
               }
           }
       }
-    </script>
-  </head>
-  <body>
-    <style>
-      #mapid { height: 100vh; }
-      .legend {
-        position: absolute; bottom: 20px; left: 20px; z-index: 1000;
-        background: white; padding: 10px 14px; border-radius: 6px;
-        box-shadow: 0 1px 4px rgba(0,0,0,.3); font-size: 13px;
-        font-family: sans-serif;
-      }
-      .legend span.dot {
-        display: inline-block; width: 10px; height: 10px;
-        border-radius: 50%; margin-right: 6px;
-      }
-    </style>
-    <div id="mapid"></div>
 
-    <!-- legend -->
-    <div class="legend">
-      <div><span class="dot" style="background:#2563eb"></span>Rádios</div>
-      <div><span class="dot" style="background:#dc2626"></span>Transmissores</div>
-    </div>
-
-    <script>
       var filterCategories = getQueryVariable("categories");
       if (filterCategories != undefined){
         filterCategories = filterCategories.split(',');
       }
 
-      console.log(filterCategories);
-
       var categories = [
         { name: "Rádios", icon: "radio", url: "static-data/radios.json", color: "#2563eb" },
-        { name: "Transmissores", icon: "transmitter", url: "static-data/transmitter.json", color: "#dc2626" },
+        { name: "Transmissores", icon: "transmitter", url: "static-data/transmitter.json", color: "#b91c1c" },
       ];
 
       var mymap = L.map('mapid').setView([39.69414563558375, -8.13013162129961], 8);
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            subdomains: ['a', 'b', 'c'],
-            attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>',
+      // warm, low-contrast basemap — CartoDB Positron feels close to livrariaslx's paper look
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19
       }).addTo(mymap);
 
       // translate zoom buttons to Portuguese (accessibility)
@@ -96,7 +176,14 @@
         points.results.bindings.forEach(point => {
           const geo = point.geo.value;
           const label = point.itemLabel.value;
-          const match = /point\(([-0-9.]+)\s+([-0-9.]+)\)/i.exec(geo); if (!match) {   console.warn('Skipping point with unexpected geo format:', geo, label);   return; } const coords = [parseFloat(match[2]), parseFloat(match[1])]; // lat, lng
+
+          // defensive coordinate parsing (v2 endpoint may return POINT / point)
+          const match = /point\(([-0-9.]+)\s+([-0-9.]+)\)/i.exec(geo);
+          if (!match) {
+            console.warn('Skipping point with unexpected geo format:', geo, label);
+            return;
+          }
+          const coords = [parseFloat(match[2]), parseFloat(match[1])]; // lat, lng
 
           const freq = point.frequency ? point.frequency.value : null;
           const qid = point.item && point.item.value ? point.item.value.split('/').pop() : null;
@@ -109,9 +196,9 @@
             radius: 7,
             fillColor: category.color,
             color: "#ffffff",
-            weight: 1.5,
+            weight: 2,
             opacity: 1,
-            fillOpacity: 0.85,
+            fillOpacity: 0.9,
             title: label,
             alt: label
           }).bindPopup(popup);
