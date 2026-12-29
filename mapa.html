@@ -1,5 +1,9 @@
 <html>
   <head>
+    <meta charset="utf-8">
+    <title>Rádios em Portugal</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%232563eb'/><circle cx='16' cy='16' r='6' fill='%23faf7f2'/></svg>">
+
     <link rel="stylesheet" href="dist/leaflet/leaflet.css?v=1.7.1"/>
     <script src="dist/leaflet/leaflet.js?v=1.7.1"></script>
 
@@ -17,8 +21,8 @@
         --ink: #2b2a28;
         --paper: #faf7f2;
         --accent: #b45309;
-        --radio: #2563eb;
-        --transmitter: #b91c1c;
+        --radio: #3b82f6;
+        --transmitter: #ef4444;
         --muted: #6b6560;
         --border: #e5ded4;
       }
@@ -29,35 +33,42 @@
       }
       #mapid { height: 100vh; background: var(--paper); }
 
-      /* ---------- top-right controls: clean, stacked, no clash ---------- */
+      /* ---------- top-right controls ---------- */
       .leaflet-top.leaflet-right {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 6px;
         padding: 10px;
+        align-items: flex-end;
       }
       .leaflet-top.leaflet-right .leaflet-control {
         margin: 0 !important;
       }
 
-      /* layer switcher button */
+      /* layer switcher */
       .leaflet-control-layers {
-        background: var(--paper) !important;
-        border: 1px solid var(--border) !important;
-        border-radius: 8px !important;
-        box-shadow: 0 1px 4px rgba(0,0,0,.1) !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
       }
       .leaflet-control-layers-toggle {
-        background-color: transparent !important;
-        width: 34px !important;
-        height: 34px !important;
-        background-size: 20px 20px !important;
+        background-color: var(--paper) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
+        width: 36px !important;
+        height: 36px !important;
+        background-size: 18px 18px !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,.08) !important;
       }
       .leaflet-control-layers-expanded {
+        background: var(--paper) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
         padding: 10px 12px !important;
         font-family: inherit;
         font-size: 13px;
         color: var(--ink);
+        box-shadow: 0 2px 6px rgba(0,0,0,.08) !important;
       }
       .leaflet-control-layers-expanded label {
         display: flex;
@@ -66,7 +77,7 @@
         margin: 4px 0;
       }
 
-      /* zoom buttons */
+      /* zoom */
       .leaflet-control-zoom {
         border: none !important;
         box-shadow: none !important;
@@ -75,17 +86,17 @@
         background: var(--paper) !important;
         color: var(--ink) !important;
         border: 1px solid var(--border) !important;
-        width: 34px !important;
-        height: 34px !important;
-        line-height: 32px !important;
+        width: 36px !important;
+        height: 36px !important;
+        line-height: 34px !important;
         font-size: 18px !important;
-        border-radius: 8px !important;
-        margin-bottom: 4px;
-        box-shadow: 0 1px 4px rgba(0,0,0,.1) !important;
+        border-radius: 10px !important;
+        margin-bottom: 6px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.08) !important;
       }
       .leaflet-control-zoom a:hover { background: #f1ebe2 !important; }
 
-      /* search control */
+      /* search */
       .leaflet-control-search {
         background: transparent !important;
         border: none !important;
@@ -94,29 +105,26 @@
       .leaflet-control-search .search-input {
         background: var(--paper);
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: 10px;
         color: var(--ink);
         font-family: inherit;
         font-size: 13px;
-        height: 34px;
-        padding: 0 10px;
-        width: 200px;
-        box-shadow: 0 1px 4px rgba(0,0,0,.1);
+        height: 36px;
+        padding: 0 12px;
+        width: 220px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.08);
         outline: none;
       }
-      .leaflet-control-search .search-input:focus {
-        border-color: var(--accent);
-      }
+      .leaflet-control-search .search-input:focus { border-color: var(--accent); }
       .leaflet-control-search .search-button {
         background: var(--paper) !important;
         border: 1px solid var(--border) !important;
-        border-radius: 8px !important;
-        width: 34px !important;
-        height: 34px !important;
-        box-shadow: 0 1px 4px rgba(0,0,0,.1) !important;
+        border-radius: 10px !important;
+        width: 36px !important;
+        height: 36px !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,.08) !important;
       }
 
-      /* attribution */
       .leaflet-control-attribution {
         background: rgba(250,247,242,.85) !important;
         color: var(--muted) !important;
@@ -124,19 +132,15 @@
         border-radius: 4px 0 0 0;
       }
 
-      /* ---------- legend card ---------- */
+      /* ---------- legend ---------- */
       .legend {
         position: absolute; bottom: 20px; left: 20px; z-index: 1000;
         background: var(--paper); padding: 12px 16px; border-radius: 10px;
         border: 1px solid var(--border);
         box-shadow: 0 2px 10px rgba(0,0,0,.12);
-        font-size: 13px;
-        color: var(--ink);
+        font-size: 13px; color: var(--ink);
       }
-      .legend .title {
-        font-weight: 600; margin-bottom: 8px; letter-spacing: .02em;
-        font-size: 14px;
-      }
+      .legend .title { font-weight: 600; margin-bottom: 8px; font-size: 14px; }
       .legend .row { display: flex; align-items: center; margin: 4px 0; }
       .legend .dot {
         display: inline-block; width: 10px; height: 10px;
@@ -153,27 +157,32 @@
       }
       .leaflet-popup-content {
         margin: 12px 16px;
-        font-size: 13px;
-        line-height: 1.45;
-        color: var(--ink);
+        font-size: 13px; line-height: 1.45; color: var(--ink);
       }
       .leaflet-popup-content strong { font-size: 15px; font-weight: 600; }
       .leaflet-popup-content a { color: var(--accent); }
       .leaflet-popup-tip { background: var(--paper); }
 
-      /* ---------- cluster bubbles ---------- */
+      /* ---------- cluster bubbles: soft, cool, matching palette ---------- */
       .marker-cluster-small,
       .marker-cluster-medium,
       .marker-cluster-large {
-        background: rgba(180,83,9,.15);
+        background: rgba(59,130,246,.18);
       }
       .marker-cluster-small div,
       .marker-cluster-medium div,
       .marker-cluster-large div {
         background: var(--paper);
-        color: var(--accent);
+        color: var(--radio);
         font-weight: 600;
-        box-shadow: 0 1px 4px rgba(0,0,0,.2);
+        font-size: 13px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.18);
+      }
+      /* spiderfy legs: the vector lines that connect overlapping markers */
+      .leaflet-cluster-spider-leg {
+        stroke: var(--accent) !important;
+        stroke-width: 1.5 !important;
+        opacity: .7 !important;
       }
     </style>
   </head>
@@ -182,8 +191,8 @@
 
     <div class="legend">
       <div class="title">Rádios em Portugal</div>
-      <div class="row"><span class="dot" style="background:#2563eb"></span>Rádios</div>
-      <div class="row"><span class="dot" style="background:#b91c1c"></span>Transmissores</div>
+      <div class="row"><span class="dot" style="background:#3b82f6"></span>Rádios</div>
+      <div class="row"><span class="dot" style="background:#ef4444"></span>Transmissores</div>
     </div>
 
     <script>
@@ -204,8 +213,8 @@
       }
 
       var categories = [
-        { name: "Rádios", icon: "radio", url: "static-data/radios.json", color: "#2563eb" },
-        { name: "Transmissores", icon: "transmitter", url: "static-data/transmitter.json", color: "#b91c1c" },
+        { name: "Rádios", icon: "radio", url: "static-data/radios.json", color: "#3b82f6" },
+        { name: "Transmissores", icon: "transmitter", url: "static-data/transmitter.json", color: "#ef4444" },
       ];
 
       var mymap = L.map('mapid').setView([39.69414563558375, -8.13013162129961], 8);
@@ -239,7 +248,8 @@
           showCoverageOnHover: false,
           zoomToBoundsOnClick: true,
           disableClusteringAtZoom: 15,
-          maxClusterRadius: 60
+          maxClusterRadius: 60,
+          spiderLegPolylineOptions: { weight: 1.5, color: '#b45309', opacity: 0.7 }
         });
 
         points.results.bindings.forEach(point => {
