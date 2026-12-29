@@ -2,8 +2,8 @@ name: Update radio data
 
 on:
   schedule:
-    - cron: '0 6 * * 1'   # Every Monday at 6 AM
-  workflow_dispatch:        # Manual run button
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 jobs:
   update:
@@ -16,7 +16,7 @@ jobs:
           curl -G "https://query.wikidata.org/sparql" \
             -H "Accept: application/sparql-results+json" \
             -H "User-Agent: radios-pt-bot/1.0 (https://github.com/opedromandrade/radios-pt)" \
-            --data-urlencode "query@wikidata-queries/radios.rq" \
+            --data-urlencode "query@wikidata-queries/radios.query" \
             -o static-data/radios.json
 
       - name: Fetch transmitters
@@ -24,8 +24,8 @@ jobs:
           curl -G "https://query.wikidata.org/sparql" \
             -H "Accept: application/sparql-results+json" \
             -H "User-Agent: radios-pt-bot/1.0 (https://github.com/opedromandrade/radios-pt)" \
-            --data-urlencode "query@wikidata-queries/transmitters.rq" \
-            -o static-data/transmitters.json
+            --data-urlencode "query@wikidata-queries/transmitter.query" \
+            -o static-data/transmitter.json
 
       - name: Commit if changed
         run: |
