@@ -13,7 +13,7 @@ jobs:
 
       - name: Fetch radios
         run: |
-          curl -G "https://query.wikidata.org/sparql" \
+          curl -G "https://query-next.wikidata.org/sparql" \
             -H "Accept: application/sparql-results+json" \
             -H "User-Agent: radios-pt-bot/1.0 (https://github.com/opedromandrade/radios-pt)" \
             --data-urlencode "query@wikidata-queries/radios.query" \
@@ -21,7 +21,7 @@ jobs:
 
       - name: Fetch transmitters
         run: |
-          curl -G "https://query.wikidata.org/sparql" \
+          curl -G "https://query-next.wikidata.org/sparql" \
             -H "Accept: application/sparql-results+json" \
             -H "User-Agent: radios-pt-bot/1.0 (https://github.com/opedromandrade/radios-pt)" \
             --data-urlencode "query@wikidata-queries/transmitter.query" \
