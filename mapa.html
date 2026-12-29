@@ -60,30 +60,19 @@
         { name: "Transmissores", icon: "transmitter", url: "static-data/transmitter.json", color: "#dc2626" },
       ];
 
-      var mymap = L.map('mapid', {
-        zoomControl: true,
-        // translate built-in control text to Portuguese
-        zoomControl: true
-      }).setView([39.69414563558375, -8.13013162129961], 8);
-
-      // Portuguese translations for Leaflet's built-in controls
-      L.control.zoom({ position: 'topleft' }).addTo(mymap);
-      mymap.zoomControl.setPosition('topleft');
-      mymap.attributionControl.setPrefix('Leaflet');
-      mymap.attributionControl._container.querySelector('.leaflet-control-attribution a').setAttribute('aria-label', 'OpenStreetMap');
-
-      // translate the zoom buttons
-      document.querySelectorAll('.leaflet-control-zoom a').forEach(function(el) {
-        var txt = el.getAttribute('aria-label');
-        if (txt === 'Zoom in') el.setAttribute('aria-label', 'Aumentar zoom');
-        if (txt === 'Zoom out') el.setAttribute('aria-label', 'Diminuir zoom');
-        el.setAttribute('title', el.getAttribute('aria-label'));
-      });
+      var mymap = L.map('mapid').setView([39.69414563558375, -8.13013162129961], 8);
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             subdomains: ['a', 'b', 'c'],
             attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>',
       }).addTo(mymap);
+
+      // translate zoom buttons to Portuguese (accessibility)
+      document.querySelectorAll('.leaflet-control-zoom a').forEach(function(el) {
+        var txt = el.getAttribute('aria-label');
+        if (txt === 'Zoom in') { el.setAttribute('aria-label', 'Aumentar zoom'); el.setAttribute('title', 'Aumentar zoom'); }
+        if (txt === 'Zoom out') { el.setAttribute('aria-label', 'Diminuir zoom'); el.setAttribute('title', 'Diminuir zoom'); }
+      });
 
       async function loadCategoryLayer(category) {
 
@@ -123,7 +112,6 @@
             weight: 1.5,
             opacity: 1,
             fillOpacity: 0.85,
-            // accessibility: descriptive title for screen readers
             title: label,
             alt: label
           }).bindPopup(popup);
@@ -143,22 +131,26 @@
 
         L.control.layers({}, config).addTo(mymap);
 
-        // search box — searches across all loaded layers
-        var search = L.control.search({
-          layer: L.layerGroup(cats.map(c => c.layer)),
-          initial: false,
-          casesensitive: false,
-          propertyName: 'title',
-          textPlaceholder: 'Procurar estação…',
-          textErr: 'Nada encontrado',
-          textCancel: 'Cancelar',
-          autoClose: true,
-          autoType: false,
-          minLength: 2,
-          zoom: 14,
-          marker: false,
-          position: 'topright'
-        }).addTo(mymap);
+        // search box — only if the plugin loaded
+        if (L.control.search) {
+          L.control.search({
+            layer: L.layerGroup(cats.map(c => c.layer)),
+            initial: false,
+            casesensitive: false,
+            propertyName: 'title',
+            textPlaceholder: 'Procurar estação…',
+            textErr: 'Nada encontrado',
+            textCancel: 'Cancelar',
+            autoClose: true,
+            autoType: false,
+            minLength: 2,
+            zoom: 14,
+            marker: false,
+            position: 'topright'
+          }).addTo(mymap);
+        } else {
+          console.warn('leaflet-search plugin did not load');
+        }
       });
     </script>
   </body>
