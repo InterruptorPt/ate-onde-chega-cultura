@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
+    <!-- search plugin -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-search@3.0.9/dist/leaflet-search.min.css" />
+    <script src="https://unpkg.com/leaflet-search@3.0.9/dist/leaflet-search.min.js"></script>
+
     <script>
       function getQueryVariable(variable) {
           var query = window.location.search.substring(1);
@@ -56,7 +60,25 @@
         { name: "Transmissores", icon: "transmitter", url: "static-data/transmitter.json", color: "#dc2626" },
       ];
 
-      var mymap = L.map('mapid').setView([39.69414563558375, -8.13013162129961], 8);
+      var mymap = L.map('mapid', {
+        zoomControl: true,
+        // translate built-in control text to Portuguese
+        zoomControl: true
+      }).setView([39.69414563558375, -8.13013162129961], 8);
+
+      // Portuguese translations for Leaflet's built-in controls
+      L.control.zoom({ position: 'topleft' }).addTo(mymap);
+      mymap.zoomControl.setPosition('topleft');
+      mymap.attributionControl.setPrefix('Leaflet');
+      mymap.attributionControl._container.querySelector('.leaflet-control-attribution a').setAttribute('aria-label', 'OpenStreetMap');
+
+      // translate the zoom buttons
+      document.querySelectorAll('.leaflet-control-zoom a').forEach(function(el) {
+        var txt = el.getAttribute('aria-label');
+        if (txt === 'Zoom in') el.setAttribute('aria-label', 'Aumentar zoom');
+        if (txt === 'Zoom out') el.setAttribute('aria-label', 'Diminuir zoom');
+        el.setAttribute('title', el.getAttribute('aria-label'));
+      });
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             subdomains: ['a', 'b', 'c'],
@@ -74,14 +96,19 @@
 
         const points = await fetch(url).then(r => r.json());
 
-        const layer = L.markerClusterGroup();
+        const layer = L.markerClusterGroup({
+          spiderfyOnMaxZoom: true,
+          showCoverageOnHover: false,
+          zoomToBoundsOnClick: true,
+          disableClusteringAtZoom: 15,
+          maxClusterRadius: 60
+        });
 
         points.results.bindings.forEach(point => {
           const geo = point.geo.value;
           const label = point.itemLabel.value;
           const coords = /Point\((.*) (.*)\)/.exec(geo).slice(1, 3).map(a => parseFloat(a)).reverse();
 
-          // optional extras — only shown if the query returns them
           const freq = point.frequency ? point.frequency.value : null;
           const qid = point.item && point.item.value ? point.item.value.split('/').pop() : null;
 
@@ -89,16 +116,19 @@
           if (freq) popup += "<br>Frequência: " + freq + " MHz";
           if (qid) popup += "<br><a href='https://www.wikidata.org/wiki/" + qid + "' target='_blank'>Ver no Wikidata</a>";
 
-          layer.addLayer(
-            L.circleMarker(coords, {
-              radius: 7,
-              fillColor: category.color,
-              color: "#ffffff",
-              weight: 1.5,
-              opacity: 1,
-              fillOpacity: 0.85
-            }).bindPopup(popup)
-          );
+          var marker = L.circleMarker(coords, {
+            radius: 7,
+            fillColor: category.color,
+            color: "#ffffff",
+            weight: 1.5,
+            opacity: 1,
+            fillOpacity: 0.85,
+            // accessibility: descriptive title for screen readers
+            title: label,
+            alt: label
+          }).bindPopup(popup);
+
+          layer.addLayer(marker);
         });
 
         if ( filterCategories == undefined || filterCategories.indexOf(category.name.toLowerCase()) >= 0 ){
@@ -112,6 +142,23 @@
         const config = Object.fromEntries(cats.map(c => [`<img src="images/${c.icon}24px.svg"> ${c.name}`, c.layer]));
 
         L.control.layers({}, config).addTo(mymap);
+
+        // search box — searches across all loaded layers
+        var search = L.control.search({
+          layer: L.layerGroup(cats.map(c => c.layer)),
+          initial: false,
+          casesensitive: false,
+          propertyName: 'title',
+          textPlaceholder: 'Procurar estação…',
+          textErr: 'Nada encontrado',
+          textCancel: 'Cancelar',
+          autoClose: true,
+          autoType: false,
+          minLength: 2,
+          zoom: 14,
+          marker: false,
+          position: 'topright'
+        }).addTo(mymap);
       });
     </script>
   </body>
