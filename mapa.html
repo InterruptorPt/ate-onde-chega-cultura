@@ -96,7 +96,7 @@
         points.results.bindings.forEach(point => {
           const geo = point.geo.value;
           const label = point.itemLabel.value;
-          const coords = /Point\((.*) (.*)\)/.exec(geo).slice(1, 3).map(a => parseFloat(a)).reverse();
+          const match = /point\(([-0-9.]+)\s+([-0-9.]+)\)/i.exec(geo); if (!match) {   console.warn('Skipping point with unexpected geo format:', geo, label);   return; } const coords = [parseFloat(match[2]), parseFloat(match[1])]; // lat, lng
 
           const freq = point.frequency ? point.frequency.value : null;
           const qid = point.item && point.item.value ? point.item.value.split('/').pop() : null;
