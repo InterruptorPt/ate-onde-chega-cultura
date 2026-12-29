@@ -20,40 +20,122 @@
         --radio: #2563eb;
         --transmitter: #b91c1c;
         --muted: #6b6560;
+        --border: #e5ded4;
       }
       html, body { margin: 0; height: 100%; }
-      body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+      }
       #mapid { height: 100vh; background: var(--paper); }
 
-      /* soft card look for Leaflet controls */
-      .leaflet-control-zoom a,
-      .leaflet-control-layers-toggle,
-      .leaflet-control-search .search-button {
+      /* ---------- top-right controls: clean, stacked, no clash ---------- */
+      .leaflet-top.leaflet-right {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+      }
+      .leaflet-top.leaflet-right .leaflet-control {
+        margin: 0 !important;
+      }
+
+      /* layer switcher button */
+      .leaflet-control-layers {
+        background: var(--paper) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 8px !important;
+        box-shadow: 0 1px 4px rgba(0,0,0,.1) !important;
+      }
+      .leaflet-control-layers-toggle {
+        background-color: transparent !important;
+        width: 34px !important;
+        height: 34px !important;
+        background-size: 20px 20px !important;
+      }
+      .leaflet-control-layers-expanded {
+        padding: 10px 12px !important;
+        font-family: inherit;
+        font-size: 13px;
+        color: var(--ink);
+      }
+      .leaflet-control-layers-expanded label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 4px 0;
+      }
+
+      /* zoom buttons */
+      .leaflet-control-zoom {
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .leaflet-control-zoom a {
         background: var(--paper) !important;
         color: var(--ink) !important;
-        border: 1px solid #e5ded4 !important;
-        box-shadow: 0 1px 3px rgba(0,0,0,.08) !important;
+        border: 1px solid var(--border) !important;
+        width: 34px !important;
+        height: 34px !important;
+        line-height: 32px !important;
+        font-size: 18px !important;
+        border-radius: 8px !important;
+        margin-bottom: 4px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.1) !important;
       }
       .leaflet-control-zoom a:hover { background: #f1ebe2 !important; }
+
+      /* search control */
+      .leaflet-control-search {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .leaflet-control-search .search-input {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 13px;
+        height: 34px;
+        padding: 0 10px;
+        width: 200px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.1);
+        outline: none;
+      }
+      .leaflet-control-search .search-input:focus {
+        border-color: var(--accent);
+      }
+      .leaflet-control-search .search-button {
+        background: var(--paper) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 8px !important;
+        width: 34px !important;
+        height: 34px !important;
+        box-shadow: 0 1px 4px rgba(0,0,0,.1) !important;
+      }
+
+      /* attribution */
       .leaflet-control-attribution {
         background: rgba(250,247,242,.85) !important;
         color: var(--muted) !important;
-        font-family: system-ui, sans-serif;
         font-size: 11px;
+        border-radius: 4px 0 0 0;
       }
 
-      /* legend card */
+      /* ---------- legend card ---------- */
       .legend {
         position: absolute; bottom: 20px; left: 20px; z-index: 1000;
         background: var(--paper); padding: 12px 16px; border-radius: 10px;
-        border: 1px solid #e5ded4;
+        border: 1px solid var(--border);
         box-shadow: 0 2px 10px rgba(0,0,0,.12);
-        font-family: system-ui, sans-serif; font-size: 13px;
+        font-size: 13px;
         color: var(--ink);
       }
       .legend .title {
         font-weight: 600; margin-bottom: 8px; letter-spacing: .02em;
-        font-family: Georgia, serif;
+        font-size: 14px;
       }
       .legend .row { display: flex; align-items: center; margin: 4px 0; }
       .legend .dot {
@@ -62,35 +144,24 @@
         box-shadow: 0 0 0 2px #fff, 0 1px 2px rgba(0,0,0,.2);
       }
 
-      /* pill popups */
+      /* ---------- popups ---------- */
       .leaflet-popup-content-wrapper {
         background: var(--paper);
         border-radius: 12px;
         box-shadow: 0 4px 18px rgba(0,0,0,.18);
-        border: 1px solid #e5ded4;
+        border: 1px solid var(--border);
       }
       .leaflet-popup-content {
         margin: 12px 16px;
-        font-family: system-ui, sans-serif;
         font-size: 13px;
         line-height: 1.45;
         color: var(--ink);
       }
-      .leaflet-popup-content strong { font-family: Georgia, serif; font-size: 15px; }
+      .leaflet-popup-content strong { font-size: 15px; font-weight: 600; }
       .leaflet-popup-content a { color: var(--accent); }
       .leaflet-popup-tip { background: var(--paper); }
 
-      /* search box */
-      .leaflet-control-search .search-input {
-        background: var(--paper);
-        border: 1px solid #e5ded4;
-        border-radius: 8px;
-        color: var(--ink);
-        font-family: system-ui, sans-serif;
-        height: 30px;
-      }
-
-      /* cluster bubbles — muted, matching palette */
+      /* ---------- cluster bubbles ---------- */
       .marker-cluster-small,
       .marker-cluster-medium,
       .marker-cluster-large {
@@ -101,7 +172,6 @@
       .marker-cluster-large div {
         background: var(--paper);
         color: var(--accent);
-        font-family: Georgia, serif;
         font-weight: 600;
         box-shadow: 0 1px 4px rgba(0,0,0,.2);
       }
@@ -215,7 +285,7 @@
       Promise.all(categories.map(loadCategoryLayer)).then(cats => {
         const config = Object.fromEntries(cats.map(c => [`<img src="images/${c.icon}24px.svg"> ${c.name}`, c.layer]));
 
-        L.control.layers({}, config).addTo(mymap);
+        L.control.layers({}, config, { position: 'topright' }).addTo(mymap);
 
         // search box — only if the plugin loaded
         if (L.control.search) {
