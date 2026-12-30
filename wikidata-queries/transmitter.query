@@ -1,11 +1,45 @@
 # Map of Radio Stations in Portugal - Transmitter locals
 #defaultView:Map
-SELECT ?item ?itemLabel ?geo WHERE {
-  ?item  wdt:P31/wdt:P279*  wd:Q5367899.  # Item is an instance or subclass of Radio Transmitter (Q5367899)
-  ?item  wdt:P625           ?geo.       # Store item's geographic coordinates in the ?geo variable
-  ?item  wdt:P17            wd:Q45.     # Item's country is Portugal
+SELECT
+  ?item
+  ?itemLabel
+  ?geo
+  (SAMPLE(?adminLabelRaw) AS ?adminLabel)
+WHERE {
+  {
+    SELECT ?item (SAMPLE(?geoRaw) AS ?geo) WHERE {
+      ?item wdt:P17 wd:Q45 ;
+            wdt:P31/wdt:P279? wd:Q5367899 ;
+            wdt:P625 ?geoRaw .
+    }
+    GROUP BY ?item
+  }
 
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en" }.
+  # Priority order on P131: 1. Municipality, 2. District, 3. Anything else
+  OPTIONAL {
+    ?item wdt:P131 ?muni .
+    ?muni wdt:P31 wd:Q13217644 .
+  }
+  OPTIONAL {
+    ?item wdt:P131 ?dist .
+    ?dist wdt:P31 wd:Q3032141 .
+  }
+  OPTIONAL {
+    ?item wdt:P131 ?anyAdmin .
+  }
+
+  BIND(COALESCE(?muni, ?dist, ?anyAdmin) AS ?admin)
+
+  OPTIONAL { ?item rdfs:label ?itemLabelPt . FILTER(LANG(?itemLabelPt) = "pt") }
+  OPTIONAL { ?item rdfs:label ?itemLabelEn . FILTER(LANG(?itemLabelEn) = "en") }
+  BIND(COALESCE(?itemLabelPt, ?itemLabelEn, STRAFTER(STR(?item), "entity/")) AS ?itemLabel)
+
+  OPTIONAL {
+    FILTER(BOUND(?admin))
+    OPTIONAL { ?admin rdfs:label ?adminLabelPt . FILTER(LANG(?adminLabelPt) = "pt") }
+    OPTIONAL { ?admin rdfs:label ?adminLabelEn . FILTER(LANG(?adminLabelEn) = "en") }
+    BIND(COALESCE(?adminLabelPt, ?adminLabelEn, STRAFTER(STR(?admin), "entity/")) AS ?adminLabelRaw)
+  }
 }
-# Sort by name, and break ties by item number (parsed into an integer)
-ORDER BY ?itemLabel xsd:integer(STRAFTER(STR(?item), 'Q'))
+GROUP BY ?item ?itemLabel ?geo
+ORDER BY ?itemLabel xsd:integer(STRAFTER(STR(?item), "Q"))
