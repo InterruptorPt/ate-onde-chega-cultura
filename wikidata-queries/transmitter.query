@@ -1,4 +1,4 @@
-# Map of Radio Stations in Portugal - Transmitter locals
+# Map of Radio Stations in Portugal - Transmitter sites
 #defaultView:Map
 SELECT
   ?item
