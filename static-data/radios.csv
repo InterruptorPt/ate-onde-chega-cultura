@@ -1,42 +1,51 @@
-item,itemLabel,geo,webLabel
-http://www.wikidata.org/entity/Q571818,Antena 1,POINT(-9.117853 38.759663),http://www.rtp.pt/antena1/
-http://www.wikidata.org/entity/Q2718119,Antena 2,POINT(-9.117853 38.759663),http://www.rtp.pt/antena2/
-http://www.wikidata.org/entity/Q571820,Antena 3,POINT(-9.117853 38.759663),http://www.rtp.pt/antena3/
-http://www.wikidata.org/entity/Q9617027,Antena Minho,POINT(-8.438662 41.539363),https://www.antenaminho.pt/
-http://www.wikidata.org/entity/Q2972305,Cidade FM,POINT(-9.156663 38.727653),http://www.cidade.iol.pt/
-http://www.wikidata.org/entity/Q19608793,Cister FM,POINT(-8.978624 39.552808),https://cister.fm/
-http://www.wikidata.org/entity/Q103960295,Estação Orbital,POINT(-9.106450 38.791632),https://www.orbital.pt/
-http://www.wikidata.org/entity/Q103959710,Horizonte FM,POINT(-9.097341 38.806362),https://www.horizontefm.pt
-http://www.wikidata.org/entity/Q19973386,Kiss FM (Portugal),POINT(-8.240080 37.089700),http://kissfm.pt
-http://www.wikidata.org/entity/Q104099219,M80,POINT(-9.156663 38.727653),https://m80.pt/
-http://www.wikidata.org/entity/Q10352133,Posto Emissor do Funchal,POINT(-16.915576 32.647367),http://pef.pt/sitepef
-http://www.wikidata.org/entity/Q10365549,Rádio Altitude,POINT(-7.273246 40.533365),https://www.altitude.fm/
-http://www.wikidata.org/entity/Q24293135,Rádio Azul,POINT(-8.894410 38.538726),https://radioazul.pt/
-http://www.wikidata.org/entity/Q107641833,Rádio Cardal,POINT(-8.626659 39.916707),http://www.radiocardal.com
-http://www.wikidata.org/entity/Q10365682,Rádio Clube,POINT(-16.936151 32.645569),https://rclube.pt/
-http://www.wikidata.org/entity/Q18483063,Rádio Clube de Angra,POINT(-27.225113 38.656171),https://www.rcangra.pt
-http://www.wikidata.org/entity/Q1814994,Rádio Comercial,POINT(-9.156663 38.727653),https://radiocomercial.pt/
-http://www.wikidata.org/entity/Q24293067,Rádio do Concelho de Mafra,POINT(-9.330925 38.939520),https://www.rcmafra.pt/
-http://www.wikidata.org/entity/Q10365870,Rádio Horizonte,POINT(-27.242373 38.662882),https://horizonteacores.com
-http://www.wikidata.org/entity/Q107641870,Rádio Imagem,POINT(-7.538144 40.619376),https://imagemfm.pt/
-http://www.wikidata.org/entity/Q10365906,Rádio Jornal da Madeira,POINT(-16.910402 32.651057),https://www.jm-madeira.pt/radio88
-http://www.wikidata.org/entity/Q107641664,Rádio Montemuro,POINT(-8.096773 41.076766),https://radiomontemuro.pt/
-http://www.wikidata.org/entity/Q56352218,Rádio Oxigénio,POINT(-9.212134 38.702453),https://www.oxigenio.fm
-http://www.wikidata.org/entity/Q10366051,Rádio Popular da Madeira,POINT(-16.902765 32.658020),http://popular.radiosmadeira.pt/
-http://www.wikidata.org/entity/Q10366056,Rádio Praia,POINT(-16.333930 33.061079),http://www.radiopraia.com/estatico.asp
-http://www.wikidata.org/entity/Q56352219,Rádio Radar,POINT(-9.212134 38.702453),https://radarlisboa.fm
-http://www.wikidata.org/entity/Q1509626,Rádio Renascença,POINT(-9.204633 38.742908),http://rr.sapo.pt/
-http://www.wikidata.org/entity/Q10366094,Rádio Santana,POINT(-17.159113 32.719727),https://santanafm.com.pt/
-http://www.wikidata.org/entity/Q10366132,Rádio São Vicente,POINT(-17.046485 32.803530),https://radiosaovicentemadeira.pt/ca/
-http://www.wikidata.org/entity/Q10366113,Rádio Sol,POINT(-17.110403 32.696475),http://sol.radiosmadeira.pt
-http://www.wikidata.org/entity/Q10366144,Rádio Terra Quente,POINT(-7.177423 41.483747),http://www.terraquentefm.net/
-http://www.wikidata.org/entity/Q3055074,Rádio Universidade de Coimbra,POINT(-8.421110 40.209786),https://www.ruc.pt/
-http://www.wikidata.org/entity/Q10366215,Rádio Voz da Planície,POINT(-7.865667 38.015935),http://www.vozdaplanicie.pt/
-http://www.wikidata.org/entity/Q10366216,Rádio Zarco,POINT(-16.780721 32.702120),https://zarco.radiosmadeira.pt/
-http://www.wikidata.org/entity/Q10356606,RDS - Rádio Difusão do Seixal,POINT(-9.113978 38.618749),https://www.rds.pt/
-http://www.wikidata.org/entity/Q3415174,RFM,POINT(-9.204633 38.742908),https://rfm.sapo.pt/
-http://www.wikidata.org/entity/Q18485016,Smooth FM,POINT(-9.156663 38.727653),https://smoothfm.pt/
-http://www.wikidata.org/entity/Q56350471,Tropical FM,POINT(-9.186329 38.702955),https://www.tropicalfm.pt/
-http://www.wikidata.org/entity/Q10376746,TSF - Madeira,POINT(-16.905364 32.648880),http://www.tsfmadeira.pt/
-http://www.wikidata.org/entity/Q2384927,TSF Rádio Notícias,POINT(-9.174661 38.757186),http://tsf.pt
-http://www.wikidata.org/entity/Q18471034,Vila de Rei FM,POINT(-8.147812 39.674530),http://www.viladereifm.com
+item,itemLabel,geo,adminLabel
+http://www.wikidata.org/entity/Q571818,Antena 1,POINT(-9.117853 38.759663),Lisboa
+http://www.wikidata.org/entity/Q2718119,Antena 2,POINT(-9.117853 38.759663),Lisboa
+http://www.wikidata.org/entity/Q571820,Antena 3,POINT(-9.117853 38.759663),Lisboa
+http://www.wikidata.org/entity/Q9617027,Antena Minho,POINT(-8.438662 41.539363),Braga
+http://www.wikidata.org/entity/Q2972305,Cidade FM,POINT(-9.156663 38.727653),Lisboa
+http://www.wikidata.org/entity/Q19608793,Cister FM,POINT(-8.978624 39.552808),Alcobaça
+http://www.wikidata.org/entity/Q103960295,Estação Orbital,POINT(-9.106450 38.791632),Loures
+http://www.wikidata.org/entity/Q103959710,Horizonte FM,POINT(-9.097341 38.806362),Loures
+http://www.wikidata.org/entity/Q19973386,Kiss FM (Portugal),POINT(-8.240080 37.089700),Faro
+http://www.wikidata.org/entity/Q104099219,M80,POINT(-9.156663 38.727653),Lisboa
+http://www.wikidata.org/entity/Q3272872,Mega Hits,POINT(-9.204633 38.742908),Lisboa
+http://www.wikidata.org/entity/Q10352133,Posto Emissor do Funchal,POINT(-16.915576 32.647367),Funchal
+http://www.wikidata.org/entity/Q10365549,Rádio Altitude,POINT(-7.273246 40.533365),Guarda
+http://www.wikidata.org/entity/Q10365550,Rádio Amália,POINT(-9.147639 38.731656),Loures
+http://www.wikidata.org/entity/Q24293135,Rádio Azul,POINT(-8.894410 38.538726),Setúbal
+http://www.wikidata.org/entity/Q107641833,Rádio Cardal,POINT(-8.626659 39.916707),Pombal
+http://www.wikidata.org/entity/Q10365682,Rádio Clube,POINT(-16.936151 32.645569),Funchal
+http://www.wikidata.org/entity/Q18483063,Rádio Clube de Angra,POINT(-27.225113 38.656171),Angra do Heroísmo
+http://www.wikidata.org/entity/Q10365685,Rádio Clube de Mêda,POINT(-7.265939 40.969380),Mêda
+http://www.wikidata.org/entity/Q1814994,Rádio Comercial,POINT(-9.156663 38.727653),Lisboa
+http://www.wikidata.org/entity/Q24293067,Rádio do Concelho de Mafra,POINT(-9.330925 38.939520),Mafra
+http://www.wikidata.org/entity/Q10365870,Rádio Horizonte,POINT(-27.242373 38.662882),Angra do Heroísmo
+http://www.wikidata.org/entity/Q107641870,Rádio Imagem,POINT(-7.538144 40.619376),Fornos de Algodres
+http://www.wikidata.org/entity/Q10365906,Rádio Jornal da Madeira,POINT(-16.910402 32.651057),Funchal
+http://www.wikidata.org/entity/Q107641664,Rádio Montemuro,POINT(-8.096773 41.076766),Cinfães
+http://www.wikidata.org/entity/Q107641812,Rádio Onda Livre,POINT(-6.959344 41.535789),Macedo de Cavaleiros
+http://www.wikidata.org/entity/Q56352218,Rádio Oxigénio,POINT(-9.212134 38.702453),Oeiras
+http://www.wikidata.org/entity/Q10366027,Rádio Palmeira,POINT(-16.782022 32.701519),Machico
+http://www.wikidata.org/entity/Q107641891,Rádio Popular Afifense,POINT(-8.860114 41.779612),Viana do Castelo
+http://www.wikidata.org/entity/Q10366051,Rádio Popular da Madeira,POINT(-16.902765 32.658020),Funchal
+http://www.wikidata.org/entity/Q10366053,Rádio Porto Moniz,POINT(-16.969089 32.805241),Porto Moniz
+http://www.wikidata.org/entity/Q10366056,Rádio Praia,POINT(-16.333930 33.061079),Porto Santo
+http://www.wikidata.org/entity/Q56352219,Rádio Radar,POINT(-9.212134 38.702453),Oeiras
+http://www.wikidata.org/entity/Q1509626,Rádio Renascença,POINT(-9.204633 38.742908),Lisboa
+http://www.wikidata.org/entity/Q10366094,Rádio Santana,POINT(-17.159113 32.719727),Santana
+http://www.wikidata.org/entity/Q10366132,Rádio São Vicente,POINT(-17.046485 32.803530),São Vicente
+http://www.wikidata.org/entity/Q10366113,Rádio Sol,POINT(-17.110403 32.696475),Ponta do Sol
+http://www.wikidata.org/entity/Q10366144,Rádio Terra Quente,POINT(-7.177423 41.483747),Mirandela
+http://www.wikidata.org/entity/Q3055074,Rádio Universidade de Coimbra,POINT(-8.421110 40.209786),Coimbra
+http://www.wikidata.org/entity/Q10366215,Rádio Voz da Planície,POINT(-7.865667 38.015935),Beja
+http://www.wikidata.org/entity/Q107641788,Rádio Voz Da Raia,POINT(-7.173593 40.168096),Penamacor
+http://www.wikidata.org/entity/Q10366216,Rádio Zarco,POINT(-16.780721 32.702120),Machico
+http://www.wikidata.org/entity/Q10356606,RDS - Rádio Difusão do Seixal,POINT(-9.113978 38.618749),Seixal
+http://www.wikidata.org/entity/Q3415174,RFM,POINT(-9.204633 38.742908),Lisboa
+http://www.wikidata.org/entity/Q18485016,Smooth FM,POINT(-9.156663 38.727653),Lisboa
+http://www.wikidata.org/entity/Q56350471,Tropical FM,POINT(-9.186329 38.702955),Lisboa
+http://www.wikidata.org/entity/Q10376746,TSF - Madeira,POINT(-16.905364 32.648880),Funchal
+http://www.wikidata.org/entity/Q2384927,TSF Rádio Notícias,POINT(-9.174661 38.757186),Lisboa
+http://www.wikidata.org/entity/Q18471034,Vila de Rei FM,POINT(-8.147812 39.674530),Vila de Rei
+http://www.wikidata.org/entity/Q18471342,Vodafone FM,POINT(-9.156663 38.727653),Lisboa
